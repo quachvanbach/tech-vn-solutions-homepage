@@ -1,0 +1,63 @@
+---
+const navItems = [
+  {
+    name: "Home",
+    href: "/",
+    children: [
+      { name: "Home 1", href: "/home-1" },
+      { name: "Home 2", href: "/home-2" },
+      { name: "Home 3", href: "/home-3" }
+    ]
+  },
+  {
+    name: "About Us",
+    href: "/about"
+  },
+  {
+    name: "Services",
+    href: "/services",
+    children: [
+      { name: "Service 1", href: "/services/1" },
+      { name: "Service 2", href: "/services/2" },
+      { name: "Service 3", href: "/services/3" }
+    ]
+  },
+  { name: "Projects", href: "/projects" },
+  { name: "Pages", href: "/pages" },
+  { name: "Blog", href: "/blog" }
+];
+
+const pathname = new URL(Astro.request.url).pathname;
+---
+<ul class="flex items-center gap-10">
+  {navItems.map((item) => (
+    <li class="relative group">
+      <a
+        href={item.href}
+        class={pathname === item.href ? "text-blue-500" : "text-gray-700"}
+      >
+        {item.name}
+        {item.children && (
+          <svg class="inline w-4 h-4 transition-transform group-hover:rotate-180" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 9l-7 7-7-7" />
+          </svg>
+        )}
+      </a>
+
+      {item.children && (
+        <ul
+          class="absolute hidden group-hover:block before:content-[''] before:block before:w-full before:h-[30px] before:absolute before:-top-5">
+          {item.children.map((child) => (
+            <li>
+              <a href={child.href} class="block px-4 py-2 hover:bg-gray-100">
+                {child.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  ))}
+</ul>

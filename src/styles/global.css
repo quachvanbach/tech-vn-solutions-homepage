@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Urbanist:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-sora: "Sora", sans-serif;
+    --font-work: "Work Sans", sans-serif;
+    --font-urbanist: "Urbanist", sans-serif;
+
+    --color-primary: #7C5CFF;
+    --color-primary-light: #F4F0FF;
+
+    --color-secondary: #D7FF00;
+    --color-secondary-light: #F9FFF0;
+
+    --color-accent: #437EF7;
+    --color-accent-light: #F5FAFF;
+
+    --color-success: #27AE60;
+    --color-warning: #E2B93B;
+    --color-error: #EB5757;
+    --color-info: #2F80ED;
+
+    --color-black-main: #1A1A1A;
+    --color-grey-900: #333333;
+    --color-grey-600: #666666;
+    --color-grey-400: #999999;
+    --color-grey-200: #E6E6E6;
+    --color-grey-100: #F2F2F2;
+
+    --radius-btn: 8px;
+    --radius-card: 16px;
+}
+
+@layer base {
+    body {
+        @apply font-work text-black-main bg-white antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-urbanist font-bold text-black-main;
+    }
+
+    h1 { @apply text-5xl; }
+    h2 { @apply text-4xl; }
+    h3 { @apply text-3xl; }
+}
